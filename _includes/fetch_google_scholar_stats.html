@@ -1,5 +1,12 @@
 <script>
     $(document).ready(function () {
+        // Count the curated first/co-first author list independently of Scholar requests.
+        var firstAuthorPapers = document.querySelectorAll('#first-author-publications ol > li');
+        var firstAuthorSummary = document.getElementById('first_author_pub_summary');
+        if (firstAuthorSummary && firstAuthorPapers.length > 0) {
+            firstAuthorSummary.textContent = firstAuthorPapers.length;
+        }
+
         {% if site.google_scholar_stats_use_cdn %}
         var gsDataUrls = [
             'https://cdn.jsdelivr.net/gh/{{ site.repository }}@google-scholar-stats/gs_data.json',

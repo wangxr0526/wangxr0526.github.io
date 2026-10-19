@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: ""
+excerpt: "王晓瑞，博士，深圳理工大学合成生物学院教研助理教授、特聘副教授、博士生导师，长期从事计算酶科学、智能合成规划等交叉领域研究，重点关注酶催化功能预测、智能酶设计、酶促合成规划及专业化科研智能体等方向。"
 author_profile: false
 lang: zh-CN
 redirect_from:
@@ -16,10 +16,10 @@ redirect_from:
     <div class="cv-hero__copy">
       <div class="cv-hero__eyebrow">AI for Chemistry · 合成规划 · 酶催化</div>
       <h1>王晓瑞</h1>
-      <p class="cv-hero__lead">浙江大学药学院博士后，主要从事人工智能辅助合成规划、酶催化预测和面向药物发现的专业智能体方法研究。</p>
-      <p class="cv-hero__meta">中国杭州 · 浙江大学</p>
+      <p class="cv-hero__lead">深圳理工大学合成生物学院教研助理教授、特聘副教授、博士生导师，主要从事计算酶科学、智能合成规划等交叉领域研究，重点关注酶催化功能预测、智能酶设计、酶促合成规划及专业化科研智能体等方向。</p>
+      <p class="cv-hero__meta">中国深圳 · 深圳理工大学</p>
       <div class="cv-hero__actions">
-        <a class="cv-button" href="mailto:wangxr199605@gmail.com">邮箱</a>
+        <a class="cv-button" href="mailto:wangxiaorui@suat-sz.edu.cn">邮箱</a>
         <a class="cv-button" href="https://www.researchgate.net/profile/Xiaorui-Wang-6">ResearchGate</a>
         <a class="cv-button" href="https://scholar.google.com/citations?user=uyN1Gf4AAAAJ">Google Scholar</a>
         <a class="cv-button" href="https://github.com/wangxr0526">GitHub</a>
@@ -33,13 +33,15 @@ redirect_from:
 
 # 个人简介
 
-现于浙江大学药学院从事博士后研究工作，合作导师为侯廷军教授；博士及硕士阶段师从姚小军教授。主要研究方向为人工智能辅助药物设计与智能化学，重点关注人工智能辅助合成规划、酶催化相关预测及专业化科研智能体等方向。研究工作融合机器学习、化学信息学和生物信息学等方法，围绕单步逆合成预测、反应条件推荐、多步合成规划、酶活性位点注释和酶功能预测等问题，发展了一系列算法模型与应用平台。主持国家自然科学基金青年项目、国家资助博士后研究人员计划 C 档等项目。在 Nat. Commun.、Chem. Rev.、Research、Chem. Eng. J.、J. Med. Chem.、J. Chem. Inf. Model. 等期刊发表 SCI 论文 <span id="total_pub_summary">39</span> 篇，其中第一作者及共同第一作者论文 11 篇，Nature 系列期刊论文 2 篇，相关成果累计被引 <strong id="total_cit">1100+</strong> 次。
+王晓瑞博士，深圳理工大学合成生物学院教研助理教授、特聘副教授、博士生导师，长期从事计算酶科学、智能合成规划等交叉领域研究，重点关注酶催化功能预测、智能酶设计、酶促合成规划及专业化科研智能体等方向。近年来开发了 RetroPrime、Parrot、EasIFA、ChemEnzyRetroPlanner 等原创算法与应用平台，相关成果发表于 *Nature Communications*、*Chemical Reviews*、*Nature Machine Intelligence*、*Chem*、*Research*、*Chemical Engineering Journal* 等国际学术期刊。累计发表 SCI 论文 <span id="total_pub_summary">44</span> 篇，其中第一或共同第一作者论文 <span id="first_author_pub_summary">12</span> 篇，相关成果累计被引 <strong id="total_cit">1500+</strong> 次。主持国家自然科学基金青年科学基金项目、国家资助博士后研究人员计划 C 档项目，并获得教育部海外博士后引才专项资助。
 
 <div class="experience-list" markdown="1">
 
 ### 科研与教育经历
 
-2024.09-至今，浙江大学，药学院，药学，博士后，合作导师：侯廷军教授
+2026.10-至今，深圳理工大学，合成生物学院，教研助理教授、特聘副教授、博士生导师
+
+2024.09-2026.09，浙江大学，药学院，药学，博士后，合作导师：侯廷军教授
 
 2022.06-2024.08，浙江大学，药学院，访问学生，联合培养导师：侯廷军教授
 
@@ -57,7 +59,7 @@ redirect_from:
 
 # 近期动态
 
-- **2026.04** 已获得深圳理工大学合成生物学院助理教授聘任意向，预计于 2026 年 9 月底入职。未来课题组将面向 AI for Chemistry、酶催化与合成生物学交叉方向招收博士生、硕士生、研究助理教授以及科研助理，欢迎感兴趣的同学和青年学者通过邮箱 [wangxr199605@gmail.com](wangxr199605@gmail.com) 咨询交流。
+- **2026.04** 获得深圳理工大学合成生物学院助理教授聘任意向。课题组面向 AI for Chemistry、酶催化与合成生物学交叉方向招收博士生、硕士生、研究助理教授以及科研助理，欢迎感兴趣的同学和青年学者通过邮箱 [wangxiaorui@suat-sz.edu.cn](mailto:wangxiaorui@suat-sz.edu.cn) 咨询交流。
 - **2026.01** 主持青年科学基金项目：基于人工智能的混合酶促-有机合成规划算法研究与智能应用平台开发。
 - **2025.06** 发明专利 CN116227485B 获得授权，专利名称为“一种反应条件预测模型训练方法及装置”。
 - **2025** 混合酶促-有机合成规划平台相关论文发表于 *Nature Communications*。
@@ -94,7 +96,7 @@ redirect_from:
 
 ## 第一及共同第一作者论文
 
-<div class="pub-list" markdown="1">
+<div class="pub-list" id="first-author-publications" markdown="1">
 
 1. Wang, X., Yin, X., Jiang, D., Zhao, H., Wu, Z., Zhang, O., Wang, J., Li, Y., Deng, Y., Liu, H., Luo, P., Han, Y., Hou, T.*, Yao, X.*, & Hsieh, C.-Y.* (2024). Multi-modal deep learning enables efficient and accurate annotation of enzymatic active sites. *Nature Communications*, 15, 7348. (IF: 15.7，Nature 子刊，Nature Index，CAS 1 区 TOP，JCR Q1)
 2. Wang, X.#, Yin, X.#, Zhang, X., Zhao, H., Gu, S., Wu, Z., Zhang, O., Qian, W., Huang, Y., Li, Y., Jiang, D., Wang, M., Liu, H., Yao, X.*, Hsieh, C.-Y.*, & Hou, T.* (2025). A Virtual Platform for Automated Hybrid Organic-Enzymatic Synthesis Planning. *Nature Communications*, 16, 10929. (IF: 15.7，Nature 子刊，Nature Index，CAS 1 区 TOP，JCR Q1)

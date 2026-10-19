@@ -1,7 +1,7 @@
 ---
 permalink: /en/
 title: ""
-excerpt: ""
+excerpt: "Xiaorui Wang, PhD, is an Assistant Professor (Teaching and Research), Specially Appointed Associate Professor, and PhD Supervisor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. His research spans computational enzyme science and intelligent synthesis planning, with a focus on enzyme catalytic function prediction, intelligent enzyme design, enzymatic synthesis planning, and specialized scientific research agents."
 author_profile: false
 lang: en
 ---
@@ -13,10 +13,10 @@ lang: en
     <div class="cv-hero__copy">
       <div class="cv-hero__eyebrow">AI for Chemistry · Synthesis Planning · Enzyme Catalysis</div>
       <h1>Xiaorui Wang</h1>
-      <p class="cv-hero__lead">Postdoctoral researcher at the College of Pharmaceutical Sciences, Zhejiang University, working on AI-assisted synthesis planning, enzyme catalysis prediction, and specialized scientific agents for drug discovery.</p>
-      <p class="cv-hero__meta">Hangzhou, China · Zhejiang University</p>
+      <p class="cv-hero__lead">Xiaorui Wang, PhD, is an Assistant Professor, and PhD Supervisor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. His research spans computational enzyme science and intelligent synthesis planning, with a focus on enzyme catalytic function prediction, intelligent enzyme design, enzymatic synthesis planning, and specialized scientific research agents.</p>
+      <p class="cv-hero__meta">Shenzhen, China · Shenzhen University of Advanced Technology</p>
       <div class="cv-hero__actions">
-        <a class="cv-button" href="mailto:wangxr199605@gmail.com">Email</a>
+        <a class="cv-button" href="mailto:wangxiaorui@suat-sz.edu.cn">Email</a>
         <a class="cv-button" href="https://www.researchgate.net/profile/Xiaorui-Wang-6">ResearchGate</a>
         <a class="cv-button" href="https://scholar.google.com/citations?user=uyN1Gf4AAAAJ">Google Scholar</a>
         <a class="cv-button" href="https://github.com/wangxr0526">GitHub</a>
@@ -30,14 +30,16 @@ lang: en
 
 # About
 
-I am currently a postdoctoral researcher at the College of Pharmaceutical Sciences, Zhejiang University, working with Prof. Tingjun Hou. I completed my doctoral and master's research under the supervision of Prof. Xiaojun Yao. My main research interests are AI-assisted drug design and intelligent chemistry, with a particular focus on AI-assisted synthesis planning, enzyme catalysis-related prediction, and specialized scientific agents. My work integrates machine learning, cheminformatics, and bioinformatics to develop algorithmic models and application platforms for single-step retrosynthesis prediction, reaction condition recommendation, multistep synthesis planning, enzyme active site annotation, and enzyme function prediction. I have led projects including the Young Scientists Fund of the National Natural Science Foundation of China and the National Postdoctoral Researcher Program, Category C. I have published <span id="total_pub_summary">39</span> SCI papers in journals including *Nat. Commun.*, *Chem. Rev.*, *Research*, *Chem. Eng. J.*, *J. Med. Chem.*, and *J. Chem. Inf. Model.*, including 11 first-author or co-first-author papers and 2 papers in Nature Portfolio journals; these works have received <strong id="total_cit">1100+</strong> citations.
+Xiaorui Wang, PhD, is an Assistant Professor and PhD Supervisor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. His research spans computational enzyme science and intelligent synthesis planning, with a focus on enzyme catalytic function prediction, intelligent enzyme design, enzymatic synthesis planning, and specialized scientific research agents. He has developed original algorithms and application platforms including RetroPrime, Parrot, EasIFA, and ChemEnzyRetroPlanner. His work has been published in international journals including *Nature Communications*, *Chemical Reviews*, *Nature Machine Intelligence*, *Chem*, *Research*, and *Chemical Engineering Journal*. He has published <span id="total_pub_summary">44</span> SCI-indexed papers, including <span id="first_author_pub_summary">12</span> first-author or co-first-author papers, with <strong id="total_cit">1500+</strong> citations. He is the principal investigator of projects supported by the Young Scientists Fund of the National Natural Science Foundation of China and the National Postdoctoral Researcher Program, Category C, and has received special funding from the Ministry of Education to attract overseas postdoctoral talent.
 
 <div class="experience-list" markdown="1">
 
 ### Research and Education Experience
 
 
-2024.09-present, Zhejiang University, College of Pharmaceutical Sciences, Pharmaceutical Sciences, Postdoctoral researcher, advisor: Prof. Tingjun Hou
+2026.10-present, Shenzhen University of Advanced Technology, School of Synthetic Biology, Assistant Professor (Teaching and Research), Specially Appointed Associate Professor, and PhD Supervisor
+
+2024.09-2026.09, Zhejiang University, College of Pharmaceutical Sciences, Pharmaceutical Sciences, Postdoctoral researcher, advisor: Prof. Tingjun Hou
 
 2022.06-2024.08, Zhejiang University, College of Pharmaceutical Sciences, Visiting student, advisor: Prof. Tingjun Hou
 
@@ -53,7 +55,7 @@ I am currently a postdoctoral researcher at the College of Pharmaceutical Scienc
 
 # News
 
-- **2026.04** I have received an intended appointment as Assistant Professor at the Institute of Synthetic Biology, Shenzhen University of Advanced Technology, and expect to start by the end of September 2026. The future group will recruit PhD students, master's students, research assistant professors, and research assistants in AI for Chemistry, enzyme catalysis, and synthetic biology. Interested students and early-career researchers are welcome to contact me at [wangxr199605@gmail.com](mailto:wangxr199605@gmail.com).
+- **2026.04** I received an intended appointment as Assistant Professor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. The group recruits PhD students, master's students, research assistant professors, and research assistants in AI for Chemistry, enzyme catalysis, and synthetic biology. Interested students and early-career researchers are welcome to contact me at [wangxiaorui@suat-sz.edu.cn](mailto:wangxiaorui@suat-sz.edu.cn).
 - **2026.01** Principal investigator of the Young Scientists Fund project: AI-based hybrid enzymatic-organic synthesis planning algorithms and intelligent application platform development.
 - **2025.06** Invention patent CN116227485B was granted: "A training method and apparatus for reaction condition prediction models."
 - **2025** Our work on a hybrid enzymatic-organic synthesis planning platform was published in *Nature Communications*.
@@ -90,7 +92,7 @@ I am interested in developing specialized scientific agents for synthesis planni
 
 ## First-Author and Co-First-Author Papers
 
-<div class="pub-list" markdown="1">
+<div class="pub-list" id="first-author-publications" markdown="1">
 
 1. Wang, X., Yin, X., Jiang, D., Zhao, H., Wu, Z., Zhang, O., Wang, J., Li, Y., Deng, Y., Liu, H., Luo, P., Han, Y., Hou, T.*, Yao, X.*, & Hsieh, C.-Y.* (2024). Multi-modal deep learning enables efficient and accurate annotation of enzymatic active sites. *Nature Communications*, 15, 7348. (IF: 15.7, Nature Portfolio, Nature Index, CAS Zone 1 TOP, JCR Q1)
 2. Wang, X.#, Yin, X.#, Zhang, X., Zhao, H., Gu, S., Wu, Z., Zhang, O., Qian, W., Huang, Y., Li, Y., Jiang, D., Wang, M., Liu, H., Yao, X.*, Hsieh, C.-Y.*, & Hou, T.* (2025). A Virtual Platform for Automated Hybrid Organic-Enzymatic Synthesis Planning. *Nature Communications*, 16, 10929. (IF: 15.7, Nature Portfolio, Nature Index, CAS Zone 1 TOP, JCR Q1)
