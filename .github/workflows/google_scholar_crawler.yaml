@@ -62,16 +62,14 @@ jobs:
             commit -m "Refresh Google Scholar statistics"
           git push origin google-scholar-stats
 
-      - uses: actions/configure-pages@v5
-        id: pages
+      - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-          base_path: ${{ steps.pages.outputs.base_path }}
       - name: Check both rendered summaries
         run: python google_scholar_crawler/check_pages.py
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
 
   deploy:
     needs: build
@@ -84,7 +82,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
       - name: Report failed refresh after publishing with cached data
         if: needs.build.outputs.refresh == 'failure'
