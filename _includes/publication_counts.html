@@ -1,0 +1,21 @@
+<script>
+  (function () {
+    // First authorship is curated on each page, not inferred from Scholar.
+    var count = document.querySelectorAll('#first-author-publications ol > li').length;
+    var firstAuthor = document.getElementById('first_author_pub_summary');
+    if (firstAuthor && count) {
+      firstAuthor.textContent = count;
+      document.getElementById('first_author_clause').hidden = false;
+    }
+
+    {% if content contains 'show_paper_citations' %}
+    var publications = {{ site.data.scholar.publications | jsonify }} || {};
+    document.querySelectorAll('.show_paper_citations').forEach(function (element) {
+      var paper = publications[element.getAttribute('data')];
+      if (paper && Number.isInteger(paper.num_citations)) {
+        element.textContent = '{% if page.lang == "en" %}| Citations: {% else %}| 引用: {% endif %}' + paper.num_citations;
+      }
+    });
+    {% endif %}
+  })();
+</script>

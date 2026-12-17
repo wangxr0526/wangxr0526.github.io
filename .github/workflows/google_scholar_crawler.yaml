@@ -1,41 +1,93 @@
-name: Get Google Scholar Data
+name: Update Google Scholar and publish homepage
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
   schedule:
-    - cron: "0 8 * * *"
+    # 08:17 in Asia/Shanghai
+    - cron: "17 0 * * *"
 
-permissions:
-  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      refresh: ${{ steps.refresh.outcome }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.x"
-
-      - name: Fetch Google Scholar data
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: google_scholar_crawler/requirements.txt
+      - name: Install and test the Scholar parser
         run: |
-          cd ./google_scholar_crawler
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python main.py
-        env:
-          GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID || 'uyN1Gf4AAAAJ' }}
+          python -m pip install -r google_scholar_crawler/requirements.txt
+          python -m unittest discover -s google_scholar_crawler
 
-      - name: Publish Google Scholar data branch
+      - name: Restore the stats branch
         run: |
-          cd ./google_scholar_crawler/results
-          git init
-          git config --local user.name "${GITHUB_ACTOR}"
-          git config --local user.email "${GITHUB_ACTOR}@users.noreply.github.com"
-          git add *.json
-          git commit -m "Updated Google Scholar data"
-          git push "https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:google-scholar-stats --force
+          branch=google-scholar-stats
+          results=google_scholar_crawler/results
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$remote" ]; then
+            git fetch --depth=1 origin "$branch"
+            git worktree add -b "$branch" "$results" FETCH_HEAD
+          else
+            git worktree add --orphan -b "$branch" "$results"
+          fi
+
+      - name: Refresh author statistics
+        id: refresh
+        # A Scholar outage must not block unrelated edits pushed to main.
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: python google_scholar_crawler/main.py
+
+      - name: Save verified statistics without rewriting history
+        if: steps.refresh.outcome == 'success'
+        run: |
+          git -C google_scholar_crawler/results add gs_data.json gs_data_shieldsio.json
+          git -C google_scholar_crawler/results \
+            -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Refresh Google Scholar statistics"
+          git push origin google-scholar-stats
+
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+          base_path: ${{ steps.pages.outputs.base_path }}
+      - name: Check both rendered summaries
+        run: python google_scholar_crawler/check_pages.py
+      - uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Report failed refresh after publishing with cached data
+        if: needs.build.outputs.refresh == 'failure'
+        run: |
+          echo "::error::Published with the last verified snapshot. Check the Scholar refresh step."
+          exit 1

@@ -18,7 +18,7 @@ lang: en
       <div class="cv-hero__actions">
         <a class="cv-button" href="mailto:wangxiaorui@suat-sz.edu.cn">Email</a>
         <a class="cv-button" href="https://www.researchgate.net/profile/Xiaorui-Wang-6">ResearchGate</a>
-        <a class="cv-button" href="https://scholar.google.com/citations?user=uyN1Gf4AAAAJ">Google Scholar</a>
+        <a class="cv-button" href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
         <a class="cv-button" href="https://github.com/wangxr0526">GitHub</a>
       </div>
     </div>
@@ -30,7 +30,7 @@ lang: en
 
 # About
 
-Xiaorui Wang, PhD, is an Assistant Professor and PhD Supervisor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. His research spans computational enzyme science and intelligent synthesis planning, with a focus on enzyme catalytic function prediction, intelligent enzyme design, enzymatic synthesis planning, and specialized scientific research agents. He has developed original algorithms and application platforms including RetroPrime, Parrot, EasIFA, and ChemEnzyRetroPlanner. His work has been published in international journals including *Nature Communications*, *Chemical Reviews*, *Nature Machine Intelligence*, *Chem*, *Research*, and *Chemical Engineering Journal*. He has published <span id="total_pub_summary">44</span> SCI-indexed papers, including <span id="first_author_pub_summary">12</span> first-author or co-first-author papers, with <strong id="total_cit">1500+</strong> citations. He is the principal investigator of projects supported by the Young Scientists Fund of the National Natural Science Foundation of China and the National Postdoctoral Researcher Program, Category C, and has received special funding from the Ministry of Education to attract overseas postdoctoral talent.
+Xiaorui Wang, PhD, is an Assistant Professor and PhD Supervisor at the School of Synthetic Biology, Shenzhen University of Advanced Technology. His research spans computational enzyme science and intelligent synthesis planning, with a focus on enzyme catalytic function prediction, intelligent enzyme design, enzymatic synthesis planning, and specialized scientific research agents. He has developed original algorithms and application platforms including RetroPrime, Parrot, EasIFA, and ChemEnzyRetroPlanner. His work has been published in international journals including *Nature Communications*, *Chemical Reviews*, *Nature Machine Intelligence*, *Chem*, *Research*, and *Chemical Engineering Journal*. {% include scholar_summary.html %} He is the principal investigator of projects supported by the Young Scientists Fund of the National Natural Science Foundation of China and the National Postdoctoral Researcher Program, Category C, and has received special funding from the Ministry of Education to attract overseas postdoctoral talent.
 
 <div class="experience-list" markdown="1">
 

@@ -1,0 +1,11 @@
+{%- assign stats = site.data.scholar -%}
+{%- assign profile_id = site.author.googlescholar | split: 'user=' | last | split: '&' | first -%}
+{%- if stats.scholar_id == profile_id and stats.publication_count > 0 and stats.citedby >= 0 and stats.publications.size == stats.publication_count -%}
+  {%- capture works -%}<span id="total_pub_summary" data-updated="{{ stats.updated | escape }}">{{ stats.publication_count }}</span>{%- endcapture -%}
+  {%- capture citations -%}<strong id="total_cit">{{ stats.citedby }}</strong>{%- endcapture -%}
+  {%- if page.lang == 'en' -%}
+    Google Scholar lists {{ works }} works by Dr. Wang<span id="first_author_clause" hidden>, including <span id="first_author_pub_summary"></span> first-author or co-first-author papers</span>, with {{ citations }} citations in total.
+  {%- else -%}
+    Google Scholar 已收录其科研成果 {{ works }} 项<span id="first_author_clause" hidden>，其中第一或共同第一作者论文 <span id="first_author_pub_summary"></span> 篇</span>，累计被引 {{ citations }} 次。
+  {%- endif -%}
+{%- endif -%}

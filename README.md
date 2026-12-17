@@ -33,10 +33,11 @@ Some examples:
 ## Quick Start
 
 1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
+1. Configure Google Scholar and GitHub Pages.
+    1. Set `author.googlescholar` in `_config.yml` to your public profile URL, such as `https://scholar.google.com/citations?user=SCHOLAR_ID`. The links and crawler use this URL. No Scholar secret is needed.
+    1. Enable workflows in **Actions** on your fork. Under **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
+    1. Push to `main` or run **Update Google Scholar and publish homepage** manually. The same workflow runs daily at 00:17 UTC. It saves the full list of Scholar works and all-time citation counts in `google-scholar-stats`, then builds both languages from the same snapshot. Visitors do not need access to Scholar or a CDN.
+    1. If Scholar is unavailable, scheduled runs leave the live site unchanged. A push can publish other edits with the last verified snapshot. The workflow reports a failed refresh in either case. To refresh the local snapshot, install `google_scholar_crawler/requirements.txt` and run `python google_scholar_crawler/main.py` before building Jekyll.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

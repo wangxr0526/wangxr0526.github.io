@@ -21,7 +21,7 @@ redirect_from:
       <div class="cv-hero__actions">
         <a class="cv-button" href="mailto:wangxiaorui@suat-sz.edu.cn">邮箱</a>
         <a class="cv-button" href="https://www.researchgate.net/profile/Xiaorui-Wang-6">ResearchGate</a>
-        <a class="cv-button" href="https://scholar.google.com/citations?user=uyN1Gf4AAAAJ">Google Scholar</a>
+        <a class="cv-button" href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
         <a class="cv-button" href="https://github.com/wangxr0526">GitHub</a>
       </div>
     </div>
@@ -33,7 +33,7 @@ redirect_from:
 
 # 个人简介
 
-王晓瑞博士，深圳理工大学合成生物学院教研助理教授、特聘副教授、博士生导师，长期从事计算酶科学、智能合成规划等交叉领域研究，重点关注酶催化功能预测、智能酶设计、酶促合成规划及专业化科研智能体等方向。近年来开发了 RetroPrime、Parrot、EasIFA、ChemEnzyRetroPlanner 等原创算法与应用平台，相关成果发表于 *Nature Communications*、*Chemical Reviews*、*Nature Machine Intelligence*、*Chem*、*Research*、*Chemical Engineering Journal* 等国际学术期刊。累计发表 SCI 论文 <span id="total_pub_summary">44</span> 篇，其中第一或共同第一作者论文 <span id="first_author_pub_summary">12</span> 篇，相关成果累计被引 <strong id="total_cit">1500+</strong> 次。主持国家自然科学基金青年科学基金项目、国家资助博士后研究人员计划 C 档项目，并获得教育部海外博士后引才专项资助。
+王晓瑞博士，深圳理工大学合成生物学院教研助理教授、特聘副教授、博士生导师，长期从事计算酶科学、智能合成规划等交叉领域研究，重点关注酶催化功能预测、智能酶设计、酶促合成规划及专业化科研智能体等方向。近年来开发了 RetroPrime、Parrot、EasIFA、ChemEnzyRetroPlanner 等原创算法与应用平台，相关成果发表于 *Nature Communications*、*Chemical Reviews*、*Nature Machine Intelligence*、*Chem*、*Research*、*Chemical Engineering Journal* 等国际学术期刊。{% include scholar_summary.html %}主持国家自然科学基金青年科学基金项目、国家资助博士后研究人员计划 C 档项目，并获得教育部海外博士后引才专项资助。
 
 <div class="experience-list" markdown="1">
 
