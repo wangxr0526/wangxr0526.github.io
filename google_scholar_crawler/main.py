@@ -1,11 +1,13 @@
 """Build a verified Google Scholar snapshot for Jekyll and the stats branch."""
 
+import argparse
 import json
 import re
 import time
 from datetime import datetime, timezone
 from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
@@ -131,21 +133,32 @@ def save(path, data):
     temporary.replace(path)
 
 
-def main():
+def main(daily=False):
     author_id = profile_id()
     branch_data = RESULTS / "gs_data.json"
     # Restore the last successful run before contacting Scholar. A push can
     # still publish unrelated homepage edits during a Scholar outage.
     cached = load_snapshot(branch_data, author_id)
     seed = load_snapshot(SITE_DATA, author_id)
-    if cached and (not seed or datetime.fromisoformat(cached["updated"]) > datetime.fromisoformat(seed["updated"])):
-        save(SITE_DATA, cached)
+    if cached:
+        updated = datetime.fromisoformat(cached["updated"]).astimezone(timezone.utc)
+        if not seed or updated > datetime.fromisoformat(seed["updated"]):
+            save(SITE_DATA, cached)
+        # Both scheduled checks fall in the same UTC day, beginning at 08:00 CST.
+        if daily and updated.date() == datetime.now(timezone.utc).date():
+            print(f"Using today's verified Scholar snapshot from {updated.isoformat()}")
+            return
 
     for attempt in range(3):
         try:
             data = collect(author_id)
             break
         except (OSError, HTTPException, ValueError) as error:
+            # Do not immediately retry a refusal or rate limit.
+            if isinstance(error, HTTPError):
+                error.close()
+                if 400 <= error.code < 500:
+                    raise
             if attempt == 2:
                 raise
             print(f"Scholar fetch failed ({error}), retrying...", flush=True)
@@ -161,4 +174,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--daily", action="store_true", help="Reuse today's verified branch data")
+    main(daily=parser.parse_args().daily)

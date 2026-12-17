@@ -1,8 +1,10 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 import main
 
@@ -57,6 +59,31 @@ class ScholarTests(unittest.TestCase):
             with patch.object(main, "fetch_page", return_value=profile()):
                 main.save(path, main.collect("owner"))
             self.assertIsNone(main.load_snapshot(path, "other"))
+
+    @patch.object(main.time, "sleep")
+    @patch.object(main, "profile_id", return_value="owner")
+    def test_daily_reuses_success_and_retries_after_a_refusal(self, _author, sleep):
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory) / "scholar.json"
+            branch = Path(directory) / "results"
+            with patch.object(main, "SITE_DATA", site), patch.object(main, "RESULTS", branch):
+                with patch.object(main, "fetch_page", return_value=profile()) as fetch:
+                    main.main(daily=True)
+                    main.main(daily=True)
+                    fetch.assert_called_once()
+                yesterday = json.loads(site.read_text())
+                yesterday["updated"] = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
+                main.save(branch / "gs_data.json", yesterday)
+                main.save(site, {})
+                blocked = HTTPError("https://scholar.google.com", 403, "Forbidden", {}, None)
+                with patch.object(main, "fetch_page", side_effect=[blocked, profile()]) as fetch:
+                    with self.assertRaises(HTTPError):
+                        main.main(daily=True)
+                    sleep.assert_not_called()
+                    self.assertEqual(json.loads(site.read_text()), yesterday)
+                    main.main(daily=True)
+                    self.assertEqual(fetch.call_count, 2)
+                    self.assertNotEqual(json.loads(site.read_text())["updated"], yesterday["updated"])
 
     @patch.object(main.time, "sleep")
     @patch.object(main, "profile_id", return_value="owner")

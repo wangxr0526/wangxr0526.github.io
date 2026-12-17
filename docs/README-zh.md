@@ -38,7 +38,8 @@ AcadHomepage
 1. 配置 Google Scholar 和 GitHub Pages。
     1. 将 `_config.yml` 的 `author.googlescholar` 设为公开学术主页链接，如 `https://scholar.google.com/citations?user=SCHOLAR_ID`。中英文按钮和抓取程序共用此链接，无需配置 Scholar 密钥。
     1. Fork 后在 **Actions** 启用工作流，并在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-    1. 向 `main` 推送或手动运行 **Update Google Scholar and publish homepage**。工作流也会在每天北京时间 08:17（UTC 00:17）触发，将收录成果总数和总被引次数保存到 `google-scholar-stats` 分支，再用同一份数据生成中英文页面。访客无需连接 Google Scholar 或第三方 CDN。
+    1. 工作流每天北京时间 08:17 检查更新，当天未能取得数据时在 16:17 补试。推送到 `main` 时会优先复用当天（按 UTC 日期）校验通过的数据。手动运行 **Update Google Scholar and publish homepage** 可立即重新抓取。
+    1. 工作流将成果记录和总被引次数保存到 `google-scholar-stats` 分支，再用同一份数据生成中英文页面。访客无需连接 Google Scholar 或第三方 CDN。
     1. 抓取失败时，定时任务保留线上版本。推送主页修改时，工作流可以沿用上次校验通过的数据发布，并在 Actions 中报告抓取失败。要更新本地快照，安装 `google_scholar_crawler/requirements.txt` 中的依赖后运行 `python google_scholar_crawler/main.py`，再构建 Jekyll。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):

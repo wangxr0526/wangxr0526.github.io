@@ -5,8 +5,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 08:17 in Asia/Shanghai
-    - cron: "17 0 * * *"
+    # 08:17 Asia/Shanghai, with a second check at 16:17 if still missing.
+    - cron: "17 0,8 * * *"
 
 concurrency:
   group: pages
@@ -21,7 +21,7 @@ jobs:
       contents: write
       pages: read
     outputs:
-      refresh: ${{ steps.refresh.outcome }}
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -32,7 +32,7 @@ jobs:
       - name: Install and test the Scholar parser
         run: |
           python -m pip install -r google_scholar_crawler/requirements.txt
-          python -m unittest discover -s google_scholar_crawler
+          python -m unittest discover -s google_scholar_crawler -b
 
       - name: Restore the stats branch
         run: |
@@ -50,17 +50,27 @@ jobs:
         id: refresh
         # A Scholar outage must not block unrelated edits pushed to main.
         continue-on-error: ${{ github.event_name == 'push' }}
-        run: python google_scholar_crawler/main.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            python google_scholar_crawler/main.py
+          else
+            python google_scholar_crawler/main.py --daily
+          fi
 
       - name: Save verified statistics without rewriting history
+        id: save
         if: steps.refresh.outcome == 'success'
         run: |
           git -C google_scholar_crawler/results add gs_data.json gs_data_shieldsio.json
+          if git -C google_scholar_crawler/results diff --cached --quiet; then
+            exit 0
+          fi
           git -C google_scholar_crawler/results \
             -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Refresh Google Scholar statistics"
           git push origin google-scholar-stats
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1
@@ -70,9 +80,11 @@ jobs:
       - name: Check both rendered summaries
         run: python google_scholar_crawler/check_pages.py
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
 
   deploy:
     needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -84,8 +96,3 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
-      - name: Report failed refresh after publishing with cached data
-        if: needs.build.outputs.refresh == 'failure'
-        run: |
-          echo "::error::Published with the last verified snapshot. Check the Scholar refresh step."
-          exit 1

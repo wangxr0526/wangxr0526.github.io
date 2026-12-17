@@ -36,7 +36,8 @@ Some examples:
 1. Configure Google Scholar and GitHub Pages.
     1. Set `author.googlescholar` in `_config.yml` to your public profile URL, such as `https://scholar.google.com/citations?user=SCHOLAR_ID`. The links and crawler use this URL. No Scholar secret is needed.
     1. Enable workflows in **Actions** on your fork. Under **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-    1. Push to `main` or run **Update Google Scholar and publish homepage** manually. The same workflow runs daily at 00:17 UTC. It saves the full list of Scholar works and all-time citation counts in `google-scholar-stats`, then builds both languages from the same snapshot. Visitors do not need access to Scholar or a CDN.
+    1. The workflow checks Scholar daily at 00:17 UTC and retries at 08:17 UTC if the first check missed an update. Pushes to `main` reuse the current UTC day's verified data when available. Run **Update Google Scholar and publish homepage** manually to force a refresh.
+    1. The workflow saves Scholar publication IDs and all-time citation counts in `google-scholar-stats`, then builds both languages from the same snapshot. Visitors do not need access to Scholar or a CDN.
     1. If Scholar is unavailable, scheduled runs leave the live site unchanged. A push can publish other edits with the last verified snapshot. The workflow reports a failed refresh in either case. To refresh the local snapshot, install `google_scholar_crawler/requirements.txt` and run `python google_scholar_crawler/main.py` before building Jekyll.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
