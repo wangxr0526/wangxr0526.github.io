@@ -1,15 +1,15 @@
 {
-  "citedby": 1790,
+  "citedby": 1810,
   "publication_count": 46,
   "publications": {
     "uyN1Gf4AAAAJ:-f6ydRqryjwC": {
-      "num_citations": 68
+      "num_citations": 69
     },
     "uyN1Gf4AAAAJ:08ZZubdj9fEC": {
       "num_citations": 0
     },
     "uyN1Gf4AAAAJ:1sJd4Hv_s6UC": {
-      "num_citations": 7
+      "num_citations": 8
     },
     "uyN1Gf4AAAAJ:3s1wT3WcHBgC": {
       "num_citations": 25
@@ -21,10 +21,10 @@
       "num_citations": 6
     },
     "uyN1Gf4AAAAJ:CHSYGLWDkRkC": {
-      "num_citations": 32
+      "num_citations": 33
     },
     "uyN1Gf4AAAAJ:D03iK_w7-QYC": {
-      "num_citations": 96
+      "num_citations": 97
     },
     "uyN1Gf4AAAAJ:K3LRdlH-MEoC": {
       "num_citations": 3
@@ -33,19 +33,19 @@
       "num_citations": 15
     },
     "uyN1Gf4AAAAJ:OU6Ihb5iCvQC": {
-      "num_citations": 28
+      "num_citations": 29
     },
     "uyN1Gf4AAAAJ:P5F9QuxV20EC": {
       "num_citations": 8
     },
     "uyN1Gf4AAAAJ:R3hNpaxXUhUC": {
-      "num_citations": 35
+      "num_citations": 36
     },
     "uyN1Gf4AAAAJ:SeFeTyx0c_EC": {
       "num_citations": 8
     },
     "uyN1Gf4AAAAJ:TFP_iSt0sucC": {
-      "num_citations": 52
+      "num_citations": 53
     },
     "uyN1Gf4AAAAJ:Tiz5es2fbqcC": {
       "num_citations": 5
@@ -75,7 +75,7 @@
       "num_citations": 84
     },
     "uyN1Gf4AAAAJ:bFI3QPDXJZMC": {
-      "num_citations": 63
+      "num_citations": 65
     },
     "uyN1Gf4AAAAJ:e5wmG9Sq2KIC": {
       "num_citations": 26
@@ -93,7 +93,7 @@
       "num_citations": 12
     },
     "uyN1Gf4AAAAJ:k_IJM867U9cC": {
-      "num_citations": 26
+      "num_citations": 27
     },
     "uyN1Gf4AAAAJ:l7t_Zn2s7bgC": {
       "num_citations": 4
@@ -108,10 +108,10 @@
       "num_citations": 1
     },
     "uyN1Gf4AAAAJ:pyW8ca7W8N0C": {
-      "num_citations": 54
+      "num_citations": 58
     },
     "uyN1Gf4AAAAJ:qUcmZB5y_30C": {
-      "num_citations": 228
+      "num_citations": 229
     },
     "uyN1Gf4AAAAJ:r0BpntZqJG4C": {
       "num_citations": 33
@@ -126,10 +126,10 @@
       "num_citations": 0
     },
     "uyN1Gf4AAAAJ:uWQEDVKXjbEC": {
-      "num_citations": 169
+      "num_citations": 173
     },
     "uyN1Gf4AAAAJ:u_35RYKgDlwC": {
-      "num_citations": 50
+      "num_citations": 51
     },
     "uyN1Gf4AAAAJ:vRqMK49ujn8C": {
       "num_citations": 1
@@ -142,5 +142,5 @@
     }
   },
   "scholar_id": "uyN1Gf4AAAAJ",
-  "updated": "2026-12-17T02:41:06+00:00"
+  "updated": "2026-12-20T14:32:42+00:00"
 }
