@@ -1,5 +1,5 @@
 {
-  "citedby": 1812,
+  "citedby": 1816,
   "publication_count": 46,
   "publications": {
     "uyN1Gf4AAAAJ:-f6ydRqryjwC": {
@@ -24,7 +24,7 @@
       "num_citations": 33
     },
     "uyN1Gf4AAAAJ:D03iK_w7-QYC": {
-      "num_citations": 97
+      "num_citations": 98
     },
     "uyN1Gf4AAAAJ:K3LRdlH-MEoC": {
       "num_citations": 3
@@ -39,7 +39,7 @@
       "num_citations": 8
     },
     "uyN1Gf4AAAAJ:R3hNpaxXUhUC": {
-      "num_citations": 36
+      "num_citations": 37
     },
     "uyN1Gf4AAAAJ:SeFeTyx0c_EC": {
       "num_citations": 8
@@ -111,7 +111,7 @@
       "num_citations": 55
     },
     "uyN1Gf4AAAAJ:qUcmZB5y_30C": {
-      "num_citations": 229
+      "num_citations": 231
     },
     "uyN1Gf4AAAAJ:r0BpntZqJG4C": {
       "num_citations": 33
@@ -142,5 +142,5 @@
     }
   },
   "scholar_id": "uyN1Gf4AAAAJ",
-  "updated": "2026-12-22T06:42:58+00:00"
+  "updated": "2026-12-24T06:01:39+00:00"
 }
