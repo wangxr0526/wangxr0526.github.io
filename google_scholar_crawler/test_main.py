@@ -68,22 +68,48 @@ class ScholarTests(unittest.TestCase):
             branch = Path(directory) / "results"
             with patch.object(main, "SITE_DATA", site), patch.object(main, "RESULTS", branch):
                 with patch.object(main, "fetch_page", return_value=profile()) as fetch:
-                    main.main(daily=True)
-                    main.main(daily=True)
+                    self.assertTrue(main.main(daily=True))
+                    self.assertFalse(main.main(daily=True))
                     fetch.assert_called_once()
                 yesterday = json.loads(site.read_text())
                 yesterday["updated"] = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
                 main.save(branch / "gs_data.json", yesterday)
+                badge = (branch / "gs_data_shieldsio.json").read_bytes()
                 main.save(site, {})
                 blocked = HTTPError("https://scholar.google.com", 403, "Forbidden", {}, None)
                 with patch.object(main, "fetch_page", side_effect=[blocked, profile()]) as fetch:
-                    with self.assertRaises(HTTPError):
-                        main.main(daily=True)
+                    self.assertFalse(main.main(daily=True))
                     sleep.assert_not_called()
                     self.assertEqual(json.loads(site.read_text()), yesterday)
-                    main.main(daily=True)
+                    self.assertEqual(json.loads((branch / "gs_data.json").read_text()), yesterday)
+                    self.assertEqual((branch / "gs_data_shieldsio.json").read_bytes(), badge)
+                    self.assertTrue(main.main(daily=True))
                     self.assertEqual(fetch.call_count, 2)
                     self.assertNotEqual(json.loads(site.read_text())["updated"], yesterday["updated"])
+
+    @patch.object(main.time, "sleep")
+    @patch.object(main, "profile_id", return_value="owner")
+    def test_daily_falls_back_to_verified_site_data_only(self, _author, sleep):
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory) / "scholar.json"
+            branch = Path(directory) / "results"
+            with patch.object(main, "SITE_DATA", site), patch.object(main, "RESULTS", branch):
+                with patch.object(main, "fetch_page", return_value=profile()):
+                    main.save(site, main.collect("owner"))
+                original = site.read_bytes()
+                with patch.object(main, "fetch_page", return_value="Verify you are human") as fetch:
+                    self.assertFalse(main.main(daily=True))
+                    self.assertEqual(fetch.call_count, 3)
+                    self.assertEqual(sleep.call_count, 2)
+                self.assertEqual(site.read_bytes(), original)
+                self.assertFalse(branch.exists())
+                with patch.object(main, "collect", side_effect=RuntimeError("unexpected bug")):
+                    with self.assertRaises(RuntimeError):
+                        main.main(daily=True)
+                main.save(site, {})
+                with patch.object(main, "fetch_page", side_effect=TimeoutError()):
+                    with self.assertRaises(TimeoutError):
+                        main.main(daily=True)
 
     @patch.object(main.time, "sleep")
     @patch.object(main, "profile_id", return_value="owner")

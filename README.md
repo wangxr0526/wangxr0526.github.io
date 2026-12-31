@@ -38,7 +38,8 @@ Some examples:
     1. Enable workflows in **Actions** on your fork. Under **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
     1. The workflow checks Scholar daily at 00:17 UTC and retries at 08:17 UTC if the first check missed an update. Pushes to `main` reuse the current UTC day's verified data when available. Run **Update Google Scholar and publish homepage** manually to force a refresh.
     1. The workflow saves Scholar publication IDs and all-time citation counts in `google-scholar-stats`, then builds both languages from the same snapshot. Visitors do not need access to Scholar or a CDN.
-    1. If Scholar is unavailable, scheduled runs leave the live site unchanged. A push can publish other edits with the last verified snapshot. The workflow reports a failed refresh in either case. To refresh the local snapshot, install `google_scholar_crawler/requirements.txt` and run `python google_scholar_crawler/main.py` before building Jekyll.
+    1. If Scholar is unavailable or returns an invalid page, automatic runs keep the last verified snapshot and log a notice. Scheduled checks skip deployment and try again at the next scheduled time. Pushes can still publish homepage edits. A failed refresh still fails the workflow if no verified snapshot is available or you requested a manual refresh.
+    1. To refresh the local snapshot, install `google_scholar_crawler/requirements.txt` and run `python google_scholar_crawler/main.py` before building Jekyll.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

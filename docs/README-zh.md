@@ -40,7 +40,8 @@ AcadHomepage
     1. Fork 后在 **Actions** 启用工作流，并在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
     1. 工作流每天北京时间 08:17 检查更新，当天未能取得数据时在 16:17 补试。推送到 `main` 时会优先复用当天（按 UTC 日期）校验通过的数据。手动运行 **Update Google Scholar and publish homepage** 可立即重新抓取。
     1. 工作流将成果记录和总被引次数保存到 `google-scholar-stats` 分支，再用同一份数据生成中英文页面。访客无需连接 Google Scholar 或第三方 CDN。
-    1. 抓取失败时，定时任务保留线上版本。推送主页修改时，工作流可以沿用上次校验通过的数据发布，并在 Actions 中报告抓取失败。要更新本地快照，安装 `google_scholar_crawler/requirements.txt` 中的依赖后运行 `python google_scholar_crawler/main.py`，再构建 Jekyll。
+    1. Scholar 暂时无法访问或返回的页面未通过校验时，自动任务会保留上次校验通过的数据，并在 Actions 中记录提示。定时任务会跳过部署，等下次调度再试。推送到 `main` 的主页修改仍可正常发布。如果没有可用的已验证数据，或是手动触发的刷新，抓取失败时工作流仍会报错。
+    1. 要更新本地快照，安装 `google_scholar_crawler/requirements.txt` 中的依赖后运行 `python google_scholar_crawler/main.py`，再构建 Jekyll。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题

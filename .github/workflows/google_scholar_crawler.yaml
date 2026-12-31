@@ -48,8 +48,6 @@ jobs:
 
       - name: Refresh author statistics
         id: refresh
-        # A Scholar outage must not block unrelated edits pushed to main.
-        continue-on-error: ${{ github.event_name == 'push' }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             python google_scholar_crawler/main.py
@@ -59,7 +57,7 @@ jobs:
 
       - name: Save verified statistics without rewriting history
         id: save
-        if: steps.refresh.outcome == 'success'
+        if: steps.refresh.outputs.refreshed == 'true'
         run: |
           git -C google_scholar_crawler/results add gs_data.json gs_data_shieldsio.json
           if git -C google_scholar_crawler/results diff --cached --quiet; then
@@ -72,12 +70,16 @@ jobs:
           git push origin google-scholar-stats
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # Scheduled checks with no new data leave Pages untouched.
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
       - uses: actions/jekyll-build-pages@v1
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         with:
           source: ./
           destination: ./_site
       - name: Check both rendered summaries
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         run: python google_scholar_crawler/check_pages.py
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'

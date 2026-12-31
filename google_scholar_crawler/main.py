@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -134,6 +135,7 @@ def save(path, data):
 
 
 def main(daily=False):
+    """Return True only when a new, verified snapshot was written."""
     author_id = profile_id()
     branch_data = RESULTS / "gs_data.json"
     # Restore the last successful run before contacting Scholar. A push can
@@ -144,10 +146,11 @@ def main(daily=False):
         updated = datetime.fromisoformat(cached["updated"]).astimezone(timezone.utc)
         if not seed or updated > datetime.fromisoformat(seed["updated"]):
             save(SITE_DATA, cached)
+            seed = cached
         # Both scheduled checks fall in the same UTC day, beginning at 08:00 CST.
         if daily and updated.date() == datetime.now(timezone.utc).date():
             print(f"Using today's verified Scholar snapshot from {updated.isoformat()}")
-            return
+            return False
 
     for attempt in range(3):
         try:
@@ -155,12 +158,17 @@ def main(daily=False):
             break
         except (OSError, HTTPException, ValueError) as error:
             # Do not immediately retry a refusal or rate limit.
+            refused = isinstance(error, HTTPError) and 400 <= error.code < 500
             if isinstance(error, HTTPError):
                 error.close()
-                if 400 <= error.code < 500:
+            if refused or attempt == 2:
+                # Automatic runs may reuse verified data. Keep the original
+                # timestamp so the next scheduled check will still try.
+                if not daily or not seed:
                     raise
-            if attempt == 2:
-                raise
+                print(f"::notice::Scholar refresh skipped ({error}). "
+                      f"Keeping verified statistics from {seed['updated']}.")
+                return False
             print(f"Scholar fetch failed ({error}), retrying...", flush=True)
             time.sleep(10 * (attempt + 1))
 
@@ -171,9 +179,14 @@ def main(daily=False):
     })
     save(SITE_DATA, data)
     print(f"{author_id}: {data['publication_count']} works, {data['citedby']} citations")
+    return True
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--daily", action="store_true", help="Reuse today's verified branch data")
-    main(daily=parser.parse_args().daily)
+    parser.add_argument("--daily", action="store_true",
+                        help="Reuse today's data or fall back to verified data during outages")
+    refreshed = main(daily=parser.parse_args().daily)
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as stream:
+            print(f"refreshed={'true' if refreshed else 'false'}", file=stream)
